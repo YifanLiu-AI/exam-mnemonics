@@ -29,3 +29,5 @@ npx skills add YifanLiu-AI/exam-mnemonics --skill exam-mnemonics
 [使用规则](SKILL.md) · [更多例子](references/examples.md)
 
 [带背案例与修改过程](references/recall-cases.md) · 从“远处泳馆”的门票到“许仙扩井”的题干联想，附易混题和隔题复测方法。
+
+[安全系统工程的四个题干联想](references/examples.md#安全系统工程的四个题干联想) · 整箱木耳换女婿、对象考科一、螺蛳粉，统统盖好再运、整栋楼疯了，洗衣机能反弹。
