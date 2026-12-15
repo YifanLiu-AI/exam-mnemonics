@@ -27,3 +27,5 @@ npx skills add YifanLiu-AI/exam-mnemonics --skill exam-mnemonics
 贴上原题和答案，告诉助手“每组七题，只给原题，等我答完再核对漏项”。如果记得口诀却想不起对应的题目，可以让它保留口诀，只换连接故事。
 
 [使用规则](SKILL.md) · [更多例子](references/examples.md)
+
+[带背案例与修改过程](references/recall-cases.md) · 从“远处泳馆”的门票到“许仙扩井”的题干联想，附易混题和隔题复测方法。
