@@ -1,0 +1,4 @@
+interface:
+  display_name: "短口诀与考点联想"
+  short_description: "用顺口谐音压缩考点，再以生动短故事连接题干和口诀，结合原理解释与闭卷提取"
+  default_prompt: "用 $exam-mnemonics 帮我把这些题编成短口诀，保留原答案，再用短故事把题干和口诀连起来。"
