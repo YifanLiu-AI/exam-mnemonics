@@ -2,9 +2,7 @@
 
 **把一串考点编成几个顺口的字，再用一句小故事，让你看到原题就能想起它。**
 
-[![技能与练习检查](https://github.com/YifanLiu-AI/exam-mnemonics/actions/workflows/practice.yml/badge.svg)](https://github.com/YifanLiu-AI/exam-mnemonics/actions/workflows/practice.yml)
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-exam--mnemonics-245675)](SKILL.md)
-[![离线练习](docs/badges/practice.svg)](docs/REPRODUCE.md#导入练习页)
+[`技能与练习检查`](https://github.com/YifanLiu-AI/exam-mnemonics/actions/workflows/practice.yml)  [`Agent Skill`](SKILL.md)  [`离线练习`](docs/REPRODUCE.md#导入练习页)
 
 [安装技能](#安装技能) · [口诀样例](references/examples.md) · [带背案例](references/recall-cases.md) · [复现与测试](docs/REPRODUCE.md)
 

@@ -164,3 +164,29 @@ test("matching accepts equivalent widths while display keeps the original words"
   view.reveal.onclick();
   assert.match(view.correct.textContent, /Ⅰ级、Ａ组/);
 });
+
+test("empty answers report a field error and keyboard focus follows the active question",()=>{
+  const page=reader();
+  page.grade.onclick();
+  assert.equal(page.answer["aria-invalid"],"true");
+  assert.ok(page.answer.focused);
+  assert.ok(page.note.textContent);
+  page.answer.oninput();
+  assert.equal(page.answer["aria-invalid"],"false");
+  assert.equal(page.note.textContent,"");
+  page.reveal.onclick();
+  assert.ok(page.next.focused);
+  page.next.onclick();
+  assert.ok(page.q.focused);
+  page.edit.onclick();
+  assert.ok(page.input.focused);
+  page.close.onclick();
+  assert.ok(page.edit.focused);
+});
+
+test("portable practice page keeps semantic controls in both color schemes",()=>{
+  const html=fs.readFileSync(path.join(__dirname,"../practice/Recall.html"),"utf8");
+  assert.match(html,/prefers-color-scheme: dark/);
+  assert.match(html,/Source Han Serif CN/);
+  assert.doesNotMatch(html,/<svg\b|<canvas\b|border-left:|placeholder=/i);
+});

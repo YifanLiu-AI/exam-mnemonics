@@ -1,78 +1,134 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>背到哪儿了 · 闭卷练习</title>
 <style>
-:root{--ink:#242f43;--muted:#58677b;--line:#d7dfe4;--blue:#234bb1;--soft:#e9f0fc;--red:#98391e;--amber:#fff4de;font:16px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--ink);background:#f4f4ef}
-*{box-sizing:border-box}body,p,h1,h2,h3{margin:0}button,textarea{font:inherit;color:inherit}button{cursor:pointer;background:white;border:1px solid #cdd5dd;padding:8px 15px;border-radius:10px;line-height:1.55;font-weight:550;min-height:43px}
-button:hover{border-color:var(--blue);color:var(--blue)}button.main{color:white;background:var(--blue);border-color:var(--blue)}button.main:hover{background:#183985}
-button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #4b86bf;outline-offset:3px}
-.wrap{max-width:960px;width:calc(100% - 48px);margin:auto}
-header,footer,.row,.brand,.meta,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-header,footer,.row,.meta{justify-content:space-between}
-header{padding:26px 0 24px;border-bottom:1px solid var(--line)}
-.brand{font-size:1.23rem;font-weight:760}.brand svg{width:37px;height:40px}
-.meta{margin:29px 0 16px;font-size:.95rem;font-weight:600;color:var(--muted)}
-.count{font:600 .85rem ui-monospace,monospace;letter-spacing:.08em;color:var(--blue)}
-#dots{display:flex;gap:6px;align-items:center}#dots i{height:7px;width:26px;border-radius:10px;background:#d5dce4}
-#dots i.current{background:var(--blue)}#dots i.ok{background:#0c7555}#dots i.partial{background:#bb6314}
-main{min-height:60vh}.paper{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 5px 20px #20315205;padding:clamp(20px,4.5vw,49px);overflow-wrap:anywhere}
-[hidden]{display:none!important}
-h1{font-size:clamp(1.42rem,4.5vw,2.02rem);line-height:1.5;letter-spacing:-.02em}
-h2{font-size:1.19rem}h3{font-size:1.03rem}
-.sub,small,footer{color:var(--muted);font-size:.92rem}.sub{margin:9px 0 14px}
-textarea{display:block;width:100%;margin:10px 0 18px;min-height:120px;resize:vertical;background:#f8fafc;border:1px solid #b2c2d4;border-radius:12px;padding:14px 16px;line-height:1.8}
-#answer{background:repeating-linear-gradient(to bottom,#ffffff,#ffffff 35px,#e2e7f1 35px,#e2e7f1 36px);background-position:0 5px;line-height:36px;padding:8px 15px;font-size:1.07rem}
-#answer:read-only{color:#4e5e75}
-label{display:block;font-size:.88rem;font-weight:650;margin-top:22px;color:var(--muted)}
-#mark,#feedback,#hint-box,.notice,.example{margin-top:21px;padding:18px 20px;border-radius:13px;background:var(--soft)}
-#hint-box{background:var(--amber);margin-bottom:19px}#cue{font:700 1.52rem/1.4 "Songti SC",serif;letter-spacing:.05em}
-#bridge,#correct,#mapping,#comments{margin-top:7px}#correct{font-weight:640}
-#feedback.bad{background:#fdf2ea}#feedback.good{background:#e6f5ee}
-#status{font-size:1.12rem;font-weight:720}
-#next,.btns{margin-top:18px}.note{color:var(--red);font-size:.9rem;margin-top:12px}
-summary{cursor:pointer;color:var(--blue);font-weight:550}
-.list{padding:0;list-style:none}.list li{padding:15px 0;border-bottom:1px solid var(--line)}
-.list li small{flex-shrink:0}.list li span{flex:1;min-width:130px}
-footer{margin:20px 0;padding:0 2px;font-size:.84rem}
-dialog{max-width:660px;width:calc(100% - 32px);color:var(--ink);padding:25px;border:0;border-radius:17px;box-shadow:0 14px 80px #16233d38}
-textarea[aria-invalid="true"]{border-color:var(--red)}
-dialog::backdrop{background:#1d2b464a}#input{min-height:170px;font-size:.94rem}
-.example{margin:10px 0;padding:11px 14px;font-size:.87rem;overflow-wrap:anywhere}
-@media(max-width:570px){.wrap{width:calc(100% - 26px)}.brand{font-size:1.05rem;gap:7px}.brand svg{width:30px;height:32px}header{padding:19px 0;gap:9px}.meta{margin-top:20px}.sub{font-size:.87rem}button{font-size:.92rem;padding:8px 12px}.actions{gap:9px}#dots i{width:19px}dialog{padding:18px}#feedback,#hint-box{padding:14px 16px}footer{gap:4px}}
+:root {
+  color-scheme: light dark;
+  --serif: "Anthropic Serif Web Text Light", Georgia, "Source Han Serif CN", "Songti SC", STSong, "Noto Serif CJK SC", serif;
+  --canvas: #f7f6f2; --paper: #fffefa; --ink: #252521; --muted: #605e56;
+  --line: #d9d6cc; --control: #969187; --accent: #91401f; --on-accent: #fff;
+  --soft: #f5e7db; --quiet: #efeee8; --ring: #275fa2;
+  --good: #236349; --positive: #e6f3e9; --bad: #972f26; --negative: #fcebe4;
+  --amber: #fcf0cd; --warn: #815614;
+  font: 16px/1.6 var(--serif); color: var(--ink); background: var(--canvas);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #1e1e1c; --paper: #282826; --ink: #f0eee6; --muted: #c0beb6;
+    --line: #504f49; --control: #8a877d; --accent: #f3b18e; --on-accent: #331f15;
+    --soft: #483326; --quiet: #33332f; --ring: #97c7ff;
+    --good: #98d9b4; --positive: #233d31; --bad: #ffada0; --negative: #492c27;
+    --amber: #44371e; --warn: #ffd790;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:where(button,input,select,textarea) { color: inherit; font: inherit; min-width: 0; max-width: 100%; }
+:where(button,select,summary) { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+:where(button,textarea,input,select)[aria-invalid="true"] { border-color: var(--bad); }
+:where(button,input,textarea,select):disabled { cursor: default; color: var(--muted); background: var(--quiet); }
+:where(h1,h2,h3,p,label,button,li,dt,dd,output,summary) { overflow-wrap: anywhere; }
+:where(code,pre,kbd) { font-family: Menlo, Consolas, monospace; }
+@media (prefers-contrast: more) {
+  :root { --line: var(--ink); --control: var(--ink); --muted: var(--ink); }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}
+body,p,h1,h2,h3 { margin:0; }
+button { background:var(--paper); border:1px solid var(--control); padding:8px 15px; border-radius:8px; font-weight:600; min-height:44px; }
+button:hover { background:var(--quiet); }
+button.main { color:var(--on-accent); background:var(--accent); border-color:var(--accent); }
+button.main:hover { text-decoration:underline; text-underline-offset:4px; }
+.wrap { max-width:850px; width:calc(100% - 48px); margin:auto; }
+header,footer,.row,.meta,.actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+header,footer,.row,.meta { justify-content:space-between; }
+header { padding:22px 0; border-bottom:1px solid var(--line); }
+.brand { font-size:1.35rem; font-weight:700; }
+.meta { margin:22px 0 12px; font-size:.94rem; font-weight:600; color:var(--muted); }
+.count { font-variant-numeric:tabular-nums; color:var(--accent); }
+#dots { display:flex; gap:5px; align-items:center; }
+#dots i { height:6px; width:24px; border-radius:8px; background:var(--line); }
+#dots i.current { background:var(--accent); }
+#dots i.ok { background:var(--good); }
+#dots i.partial { background:var(--warn); }
+.paper { border:1px solid var(--line); border-radius:14px; background:var(--paper); padding:clamp(18px,4vw,40px); overflow-wrap:anywhere; }
+h1 { font-size:clamp(1.35rem,4vw,1.85rem); line-height:1.5; }
+h2 { font-size:1.25rem; }
+.sub,small,footer { color:var(--muted); font-size:.94rem; }
+.sub { margin:8px 0 12px; }
+textarea { display:block; width:100%; margin:9px 0 16px; min-height:126px; resize:vertical; background:var(--canvas); border:1px solid var(--control); border-radius:8px; padding:12px 14px; line-height:1.85; }
+#answer { font-size:1.1rem; }
+#answer:read-only { color:var(--muted); }
+label { display:block; font-size:.94rem; font-weight:600; margin-top:20px; }
+#feedback,#hint-box { margin-top:18px; padding:14px 18px; border-radius:9px; background:var(--soft); }
+#hint-box { background:var(--amber); }
+#cue { font-size:1.45rem; font-weight:700; letter-spacing:.04em; }
+#bridge,#correct,#mapping,#comments { margin-top:5px; }
+#correct { font-weight:600; }
+#feedback.bad { background:var(--negative); }
+#feedback.good { background:var(--positive); }
+#status { font-size:1.1rem; font-weight:700; }
+#next,.btns { margin-top:17px; }
+.note { color:var(--bad); margin-top:12px; }
+:where(.note,#comments,#mapping):empty { display:none; }
+.list { padding:0; list-style:none; }
+.list li { padding:14px 0; border-bottom:1px solid var(--line); }
+.list li small { flex-shrink:0; }
+.list li span { flex:1; min-width:130px; }
+footer { margin:16px 0; font-size:.88rem; }
+dialog { width:min(640px,calc(100% - 28px)); max-width:none; max-height:calc(100dvh - 28px); overflow:auto; color:var(--ink); background:var(--paper); padding:24px; border:1px solid var(--line); border-radius:14px; }
+dialog::backdrop { background:#17161185; }
+#input { min-height:148px; }
+@media (max-width:570px) {
+  .wrap { width:calc(100% - 28px); }
+  .brand { font-size:1.12rem; }
+  header { padding:14px 0; gap:8px; }
+  .meta { margin-top:15px; }
+  button { font-size:.95rem; padding:8px 11px; }
+  .actions { gap:8px; }
+  #dots i { width:15px; }
+  dialog { padding:16px; }
+  #feedback,#hint-box { padding:12px; }
+  footer { gap:4px; }
+}
+@media (max-width:400px) {
+  #actions { display:grid; grid-template-columns:1fr 1fr; }
+  #grade { grid-column:1/-1; }
+}
 </style></head>
 <body><div class="wrap">
 <header>
-<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m6 7 23-5 6 29-22 5z" fill="#f0c076" stroke="#a46015" stroke-width="1.4"/><rect x="3" y="7" width="26" height="30" rx="4" fill="#244caa"/><path d="M9 15h14M9 20h10m-9 7 3 3 8-7" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>背到哪儿了</div>
+<div class="brand">背到哪儿了</div>
 <button id="edit">换成我的题</button></header>
 <main><div class="meta"><span id="deck">示例题单</span><div id="dots" aria-hidden="true"></div><span id="position" class="count"></span></div>
 <section id="question" class="paper" aria-labelledby="q">
 <h1 id="q" tabindex="-1"></h1>
-<p class="sub">先凭记忆作答。用顿号、逗号或换行分开各项。</p>
-<label for="answer">我的答案</label>
-<textarea id="answer" rows="3" autocomplete="off" placeholder="把能想起来的要点写在这里"></textarea>
-<div class="actions" id="actions"><button id="grade" class="main">核对答案</button><button id="hint">想看口诀</button><button id="reveal">先看答案</button></div>
+<label for="answer">我的答案 <small>顿号、逗号或换行分隔</small></label>
+<textarea id="answer" rows="3" autocomplete="off" aria-describedby="note"></textarea>
+<div class="actions" id="actions"><button id="grade" class="main">核对答案</button><button id="hint">看口诀</button><button id="reveal">看答案</button></div>
 <p class="note" id="note" role="status"></p>
 <div id="hint-box" hidden aria-live="polite"><div id="cue"></div><p id="bridge"></p></div>
 <div id="feedback" hidden aria-live="polite">
 <div id="status"></div><div id="comments"></div><p id="correct"></p><p id="mapping"></p>
 </div>
-<button id="next" class="main" hidden>下一题 →</button>
+<button id="next" class="main" hidden>下一题</button>
 </section>
 <section class="paper" id="done" hidden><h1 id="summary" tabindex="-1"></h1><p id="results" class="sub"></p><ol class="list" id="attempts"></ol><div class="actions"><button class="main" id="retry">再背没答全的</button><button id="continue">下一组</button><button id="again">从头练习</button></div></section>
 </main>
-<footer><span>本地练习 · 关页后不保留答案</span><span>按原词逐项核对，同义表达可对照原文自查。</span></footer>
+<footer><span>按原词核对</span><span>关页后不保留答案</span></footer>
 </div>
 <dialog id="dialog" aria-labelledby="edit-title">
-<div class="row"><h2 id="edit-title">用自己的题目练习</h2><button id="close">返回</button></div>
-<p class="sub">每行一题。前两栏必填。口诀、故事和顺序要求可省略。</p>
-<div class="example">原题 | 答案要点 | 口诀 | 联想故事 | 顺序或并列<br>四季依次是？ | 春、夏、秋、冬 | | | 顺序</div>
-<label for="input">粘贴题单</label>
-<textarea id="input" rows="6" aria-describedby="invalid" autocomplete="off" placeholder="三原色有哪些？ | 红、绿、蓝"></textarea>
+<div class="row"><h2 id="edit-title">我的题单</h2><button id="close">返回</button></div>
+<label for="input">每行一题 · 前两项必填</label>
+<p class="sub" id="format">原题 | 答案要点 | 口诀 | 联想故事 | 顺序或并列</p>
+<textarea id="input" rows="6" aria-describedby="format invalid" autocomplete="off" autofocus></textarea>
 <p id="invalid" role="alert" class="note"></p>
 <div class="actions btns"><button id="start" class="main">开始新一轮</button><button id="sample">切回示例题</button></div>
-<p class="sub">开始新一轮会重置本轮作答。每组最多 7 题。</p>
+<p class="sub">每组最多 7 题 · 切换题单将重置作答</p>
 </dialog>
 <script type="application/json" id="questions"><!--DATA--></script>
 <script>/*ENGINE*/</script>
