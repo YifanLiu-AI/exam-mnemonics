@@ -1,4 +1,4 @@
-name: Practice checks
+name: Skill and practice checks
 on:
   push:
     branches: [main]
@@ -18,4 +18,4 @@ jobs:
           node-version: "24"
           package-manager-cache: false
       - run: node scripts/build.mjs --check
-      - run: node --test tests/recall.test.cjs
+      - run: node --test tests/skill.test.cjs tests/recall.test.cjs

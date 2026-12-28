@@ -1,66 +1,69 @@
-# 考点带背 · exam-mnemonics
+# exam-mnemonics · 短口诀与考点联想
 
-**记得「许仙扩井」，考卷上该写哪四个词？** 把题目和标准答案交给助手，编一句能从题干想起来的口诀。再合上书试一遍，看看自己还漏了哪一项。
+**把一串考点编成几个顺口的字，再用一句小故事，让你看到原题就能想起它。**
 
-[![练习检查](https://github.com/YifanLiu-AI/exam-mnemonics/actions/workflows/practice.yml/badge.svg)](https://github.com/YifanLiu-AI/exam-mnemonics/actions/workflows/practice.yml)
-[![浏览器离线练习](docs/badges/practice.svg)](practice/Recall.html)
-[![每组最多七题](docs/badges/group.svg)](#换成自己的题)
+[![技能与练习检查](https://github.com/YifanLiu-AI/exam-mnemonics/actions/workflows/practice.yml/badge.svg)](https://github.com/YifanLiu-AI/exam-mnemonics/actions/workflows/practice.yml)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-exam--mnemonics-245675)](SKILL.md)
+[![离线练习](docs/badges/practice.svg)](docs/REPRODUCE.md#导入练习页)
 
-**[下载闭卷练习页](https://github.com/YifanLiu-AI/exam-mnemonics/raw/refs/heads/main/practice/Recall.html)** · [安装技能](#和助手一起编口诀) · [看真实的带背案例](references/recall-cases.md)
+[安装技能](#安装技能) · [口诀样例](references/examples.md) · [带背案例](references/recall-cases.md) · [复现与测试](docs/REPRODUCE.md)
 
-## 试着漏答一次
+## 试记一道题
 
-下载 `Recall.html`，双击打开就能练。内置四道示例题，页面可以断网使用。
+**选择软件时，要考虑哪四项原则？**
 
-1. 第一题问「选择软件时，要考虑哪四项原则？」试着填入 `需求、扩充、先进`。
-2. 点「核对答案」，页面会标出漏写的「经济」。想不起来也可以先看口诀。
-3. 答完一组，点「复测」。用过提示、看过答案、还没答全的题会再来一次。
+课本上的四个词是「需求、扩充、先进、经济」。先记四个字。
 
-![练习页中只写了三个要点，核对后提示漏写经济，并给出口诀与四个词的对应关系](docs/practice.png)
+### 许仙扩井
 
-## 换成自己的题
+许仙给药店选软件，突然扛起铁锹往井边跑。白娘子追着问：“让你选软件，你怎么扩起井来了？”
 
-点「换成我的题」，把下面几行一起粘进去。最简单的题只要 **原题 | 答案要点** 两栏。
+| 口诀 | 许 | 仙 | 扩 | 井 |
+| --- | --- | --- | --- | --- |
+| 想到 | 需 | 先 | 扩 | 经 |
+| 写在卷面上 | 需求 | 先进 | 扩充 | 经济 |
 
-```text
-三原色光有哪些？ | 红、绿、蓝
-一年四季依次是什么？ | 春、夏、秋、冬 | | | 顺序
-选择软件时，要考虑哪四项原则？ | 需求、扩充、先进、经济 | 许仙扩井 | 许仙给药店选软件，怎么跑去挖井了？ | 并列
-```
+白娘子那句“选软件”帮你认出题目。四个字帮你写出原词。这道题的四项原则是并列的，所以口诀可以把「先进」放到「扩充」前面。
 
-每行一题。后面三栏依次是口诀、联想故事和顺序要求。并列项可以换序，流程和层级在最后加「顺序」。分隔要点可以用顿号或逗号。
+## 安装技能
 
-一次最多导入 200 题，每组最多 7 题。练习页按原词核对，适合考前默写。遇到同义表达，可以请助手结合课本判断。页面不上传题单，刷新后进度会重置，请另存好原题。
-
-## 和助手一起编口诀
-
-在支持 Agent Skills 的工具里安装这个技能。
+在支持 Agent Skills 的助手里安装。
 
 ```bash
 npx skills add YifanLiu-AI/exam-mnemonics --skill exam-mnemonics
 ```
 
-把这段话发给助手试试。
+把下面这句话发给助手。换成自己的题时，一起贴上原题号、题干和标准答案。
 
-> 用 $exam-mnemonics 帮我记软件选择的四项原则。标准答案是需求、扩充、先进、经济。请给我一句短口诀，用故事把它和题干连起来，最后给我一行能贴进闭卷练习页的题单。
+> 用 $exam-mnemonics 帮我记软件选择的四项原则。标准答案是需求、扩充、先进、经济。先给一句短口诀，再用一个小故事把它和原题连起来，最后告诉我每个字能想起哪个词。
 
-**许仙扩井。** 许仙给药店选软件，突然扛着铁锹往井边跑。白娘子追着问：“让你选软件，你怎么扩起井来了？”
+想换一种记法，可以让助手给两个版本试背。已经挑好的口诀可以一直保留，只改想不起来的那一处。
 
-| 线索 | 许 | 仙 | 扩 | 井 |
+## 遇到不能换序的题
+
+**信息系统的层次结构从高到低依次是什么？**
+
+记住 **长官做事**。长官从顶楼走到底楼，先定方向，再管进度，接着安排作业，最后处理日常事务。
+
+| 从高到低 | 长 | 官 | 做 | 事 |
 | --- | --- | --- | --- | --- |
-| 原词 | 需求 | 先进 | 扩充 | 经济 |
+| 原词 | 战略管理 | 管理控制 | 作业管理 | 事务处理 |
 
-记得口诀却想不起是哪道题？让助手保留这四个字，把故事开头换成原题里的场景。也可以看看[安全系统工程的四个题干联想](references/examples.md#安全系统工程的四个题干联想)。
+「长」让人想到长远战略，「官」近「管」，「做」近「作」。这次顺序也是考点。若题目还问每一层的职责，需要另外还原职责。
 
-## 修改和验证
+## 背到一半卡住了
 
-[技能规则](SKILL.md)和[示例库](references/examples.md)决定助手怎么带背。练习页可以单独使用。修改 [题目](practice/src/questions.json)、[核对规则](practice/src/recall.cjs)或[界面](practice/src/page.html)后，在仓库根目录用 Node.js 24 生成并检查成品，无需安装任何包。
+| 你遇到的情况 | 可以直接这样说 |
+| --- | --- |
+| 口诀记住了，却对不上题号 | “保留许仙扩井，只换故事，让我看到选软件就能想到它。” |
+| 两道题总是串起来 | “把概念结构的四个部分和信息系统的五个组成部分放在一起，先找题干里能区分它们的词。” |
+| 知道意思，默写总少两个字 | “我写了信息用户和信息管理，帮我查哪个词没写全，再把那个字单独考我。” |
+| 想闭卷试一次 | “每组七题，只出原题和原来的空格。等我答完再核对，隔几题重考漏项。” |
 
-```bash
-node scripts/build.mjs
-node scripts/build.mjs --check
-node --test tests/recall.test.cjs
-```
+[从「远处泳馆」到「软硬兼施」](references/recall-cases.md)里有易混题和修改过程。想看更长的例子，可以翻到[安全系统工程的四个题干联想](references/examples.md#安全系统工程的四个题干联想)。
 
-[交互代码](practice/src/app.js) · [练习规则与验收用例](docs/PRD.md)
+## 可选的闭卷练习页
 
+[下载 Recall.html](https://github.com/YifanLiu-AI/exam-mnemonics/raw/refs/heads/main/practice/Recall.html)，双击打开就能试背四道示例题。也可以让助手把已经编好的题整理成[可粘贴的题单](docs/REPRODUCE.md#导入练习页)。练习页按原词核对，关页后不保留进度。
+
+[技能规则](SKILL.md) · [需求与验收](docs/PRD.md) · [本地构建和测试](docs/REPRODUCE.md#本地构建和测试)

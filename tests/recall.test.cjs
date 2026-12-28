@@ -141,3 +141,26 @@ test("eight imported questions keep the last question after a retry",()=>{
   assert.equal(v.q.textContent,"第8题");
   assert.equal(v.position.textContent,"1 / 1");
 });
+
+test("ordered steps can revisit a state without losing occurrences", () => {
+  const [route] = r.parse("路线依次经过哪几站？ | 甲、乙、甲 | | | 顺序");
+  assert.deepEqual(route.a, ["甲", "乙", "甲"]);
+  assert.equal(r.check(route, "甲、乙、甲").exact, true);
+  assert.equal(r.check(route, "甲、甲、乙").order, true);
+  assert.deepEqual(r.check(route, "甲、乙").missing, ["甲"]);
+  assert.deepEqual(r.check(route, "甲、乙、乙").extra, ["乙"]);
+  assert.throws(() => r.parse("路线 | 甲、乙、甲 | | | 并列"), /重复/);
+});
+
+test("matching accepts equivalent widths while display keeps the original words", () => {
+  const [card] = r.parse("原词 | Ⅰ级，Ａ组");
+  assert.deepEqual(card.a, ["Ⅰ级", "Ａ组"]);
+  assert.equal(r.check(card, "I级、A组").exact, true);
+  assert.deepEqual(r.check(card, "A组").missing, ["Ⅰ级"]);
+  const view = reader();
+  view.edit.onclick();
+  view.input.value = "原词 | Ⅰ级，Ａ组";
+  view.start.onclick();
+  view.reveal.onclick();
+  assert.match(view.correct.textContent, /Ⅰ级、Ａ组/);
+});
